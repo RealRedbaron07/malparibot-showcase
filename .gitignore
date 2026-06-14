@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secrets (none should ever exist here)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+credentials.json
+keys.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never include real engine artifacts in the public showcase
+*.pt
+*.pth
+*.joblib
+logs/
+data_cache/
+reports/
+paper_trades.csv
+closed_trades.csv
+trade_metrics_history.json
+scan_status.json

@@ -1,0 +1,17 @@
+{
+  "_note": "SYNTHETIC DEMO DATA ONLY. Not real signals. NOT FINANCIAL ADVICE. No live orders.",
+  "mode": "paper",
+  "live_trading_enabled": false,
+  "crypto_candidates": [
+    {"symbol": "BTCUSDT", "regime": "breakout", "horizon": "short_term", "action": "trade_candidate", "direction": "favor_long", "exit_style": "normal_tp_sl"},
+    {"symbol": "ETHUSDT", "regime": "uptrend", "horizon": "multi_day_swing", "action": "swing_alert", "direction": "favor_long", "exit_style": "trail_winner"},
+    {"symbol": "SOLUSDT", "regime": "volatile_chop", "horizon": "no_trade", "action": "avoid_new_entries", "direction": "neutral", "exit_style": "no_change"}
+  ],
+  "etf_alerts": [
+    {"symbol": "SPY", "action": "consider DCA", "horizon": "weeks", "live_orders": false},
+    {"symbol": "XEQT.TO", "action": "watch", "horizon": "months", "live_orders": false}
+  ],
+  "hedge_example": {"primary_side": "LONG", "decision": "hedge_alert", "reason": "paper_only_hedge_alert (no execution)"},
+  "rejected_trade": {"symbol": "BTCUSDT", "side": "SHORT", "reason": "expected_net_below_floor (cost/fee gate)"},
+  "live_readiness": {"ready": false, "live_will_start": false, "blocked_by": ["config_live_trading_enabled", "env_live_confirmation", "api_credentials_present", "min_closed_paper_trades", "min_profit_factor"]}
+}
