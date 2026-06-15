@@ -15,18 +15,33 @@ model, risk, or execution code lives in this repo.
 ## Run the demo
 
 ```bash
-python showcase.py
+python showcase.py                 # full ~5 min terminal walkthrough
+python showcase.py --compact       # short ~2 min version
+python showcase.py --slow          # section pauses for screen recording
+python showcase.py --json          # machine-readable synthetic payload
 ```
 
-Or use the convenience wrapper for your platform:
+Or use the convenience wrapper:
 
 ```bash
-./run_showcase.sh        # macOS / Linux
+./run_showcase.sh                  # macOS / Linux
+.\run_showcase.ps1                 # Windows PowerShell
 ```
 
-```powershell
-.\run_showcase.ps1       # Windows PowerShell
-```
+No dependencies. No network. No API keys.
+
+## Demo documentation
+
+| Doc | Purpose |
+|-----|---------|
+| [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) | How to run and explain (2 / 5 / 10 min) |
+| [`docs/TECHNICAL_WALKTHROUGH.md`](docs/TECHNICAL_WALKTHROUGH.md) | Engineer deep dive |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Pipeline diagram, private vs public |
+| [`docs/RECORDING_GUIDE.md`](docs/RECORDING_GUIDE.md) | Screen recording checklist |
+| [`docs/VOICEOVER_SCRIPT.md`](docs/VOICEOVER_SCRIPT.md) | Narration script (EN + TR) |
+| [`docs/VOICEOVER_TIMECODES.md`](docs/VOICEOVER_TIMECODES.md) | Timecode map |
+| [`docs/DEMO_STORYBOARD.md`](docs/DEMO_STORYBOARD.md) | Visual storyboard |
+| [`docs/INTERVIEW_TALK_TRACK.md`](docs/INTERVIEW_TALK_TRACK.md) | Pitches and Q&A |
 
 That's it — there are no dependencies and nothing to configure. A static example of
 the structured output is in [`samples/demo_output.sample.json`](samples/demo_output.sample.json).
@@ -87,4 +102,4 @@ publicly without exposing or licensing the real implementation.
   none is faked.
 - No martingale, no averaging down, no size-up after losses.
 
-See [`docs/PUBLIC_SHOWCASE.md`](docs/PUBLIC_SHOWCASE.md) for more detail.
+See [`docs/PUBLIC_SHOWCASE.md`](docs/PUBLIC_SHOWCASE.md) and [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) for the full demo walkthrough, recording guide, and interview talk track.

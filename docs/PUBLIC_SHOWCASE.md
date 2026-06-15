@@ -1,31 +1,41 @@
 # Public Showcase / Demo
 
-This repository is the **public face** of MalpariBot. It is deliberately limited to
-a self-contained demo so the project can be shown publicly **without exposing or
-licensing the real implementation**.
+A safe way to demonstrate MalpariBot publicly (e.g. on GitHub) **without exposing
+any secrets, API keys, account balances, private logs, or live positions**.
 
-> DEMO / PAPER / **NOT FINANCIAL ADVICE**. No live orders are ever placed. No API
-> keys are required or read. No profit is guaranteed.
+> DEMO / PAPER / **NOT FINANCIAL ADVICE**. No live orders are ever placed by
+> showcase or demo commands. No API keys are required or read.
 
 ## Run it
 
 ```bash
-python showcase.py
+# One-shot architecture + sample outputs (synthetic data only)
+python -m trading_bot.showcase
+
+# Or the wrapper scripts
+./scripts/showcase.sh           # macOS/Linux
+.\scripts\showcase.ps1          # Windows PowerShell
 ```
 
-No dependencies, no configuration, no network access.
+Additional safe demos:
 
-## Architecture shown (the real code is private)
+```bash
+python -m trading_bot.market_alerts --demo    # dual-mode regime + alerts (synthetic)
+python -m trading_bot.etf_analysis --demo      # ETF alert-only (synthetic)
+python -m trading_bot.live_readiness --demo    # readiness report (always "blocked" in demo)
+python -m trading_bot.live_preflight --dry-run # preflight, places NO orders
+```
 
-- crypto paper trading engine (default PAPER; live OFF and locked)
-- risk manager (cost/fee/drawdown/liquidation/symbol-side gates)
-- PnL-gated model selection (accuracy is diagnostic only)
-- walk-forward evaluation (refuses fake promotion)
-- macro / news / technical market regime analyzer
-- crypto thesis & horizon layer (scalp .. multi-week macro swing)
-- ETF alert-only mode (no live, no Wealthsimple execution)
-- paper hedge advisor (alert-only, safety-gated)
-- live-readiness checker + preflight (read-only; never auto-starts live)
+## What the showcase shows
+
+- Architecture: crypto paper engine, risk manager, PnL-gated model selection,
+  walk-forward evaluation, symbol-side gates, macro/news/technical regime
+  analyzer, ETF alert-only mode, and the live-readiness checker.
+- Example crypto candidates with short-term vs swing classification.
+- A sample hedge/hold recommendation (alert-only, no execution).
+- A sample ETF alert (alert-only, no leverage, no shorting).
+- A sample rejected-trade reason (cost gate).
+- A sample **blocked** live-readiness status (live stays OFF and locked).
 
 ## Safety guarantees
 
@@ -33,10 +43,12 @@ No dependencies, no configuration, no network access.
 - Never connects to an exchange, never places orders, never withdraws.
 - Never prints real API keys or account balances.
 - ETF/Wealthsimple output is alert-only; there is no live broker adapter.
-- Live trading remains OFF unless explicitly unlocked (in the private repo) via
-  env + config + readiness gates.
+- Live trading remains OFF unless explicitly unlocked via env + config + readiness
+  gates (documented in `docs/PNL_FIRST_OPERATOR_GUIDE.md` and `.env.example`).
 
-## Licensing
+## What must never be committed
 
-Proprietary, All Rights Reserved. See [`LICENSE`](../LICENSE). Source visibility
-does not grant any right to copy, fork, reuse, train on, or redistribute.
+`.env`, API keys/secrets, `LIVE_TRADING_CONFIRMATION`, `*.pt` model weights,
+`trading_bot/logs/`, `data_cache/`, `paper_trades.csv`, `closed_trades.csv`,
+`trade_metrics_history.json`, `trading_bot/reports/`, and any account/state data.
+`scripts/git_auto_update.*` enforces this via `scripts/secret_scan.py`.

@@ -6,4 +6,4 @@
 #>
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
-python showcase.py
+python showcase.py @args
